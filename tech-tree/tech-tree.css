@@ -1,5 +1,5 @@
 /* ============================================================
-   科技树 · 样式（首屏 Hero）
+   宇宙科技树 · 样式（首屏 Hero）
    注入位置：首页（由 scripts/tech-tree-inject.js 注入脚本）
    容器由 tech-tree.js 创建并插到 <main> 之前，占满首屏
    ============================================================ */
@@ -53,30 +53,72 @@
   text-shadow: 0 0 12px rgba(120, 180, 255, .35);
 }
 
-/* 节点悬浮标签 */
-.tt-label {
+#tech-tree canvas { touch-action: pan-y; cursor: grab; }
+#tech-tree.tt-dragging canvas { cursor: grabbing; }
+#tech-tree.tt-pointer canvas { cursor: pointer; }
+
+/* 节点标签（由脚本每帧定位） */
+.tt-tag {
   position: absolute;
-  transform: translate(-50%, -135%);
-  padding: 4px 10px;
+  left: 0;
+  top: 0;
+  padding: 3px 10px;
   font-size: 12px;
   line-height: 1.5;
   color: #e8f2ff;
-  background: rgba(10, 20, 38, .82);
+  background: rgba(8, 14, 32, .62);
   border: 1px solid rgba(120, 180, 255, .35);
-  border-radius: 10px;
+  border-radius: 999px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .2s ease;
-  z-index: 5;
+  transition: opacity .35s ease, background .2s ease;
+  will-change: transform, opacity;
+  z-index: 3;
+  backdrop-filter: blur(4px);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
+.tt-tag.tt-major { font-size: 13px; font-weight: 600; letter-spacing: .5px; }
+.tt-tag.tt-on { background: rgba(20, 34, 70, .85); }
+.tt-tag.tt-crown {
+  pointer-events: auto;
+  padding: 5px 15px;
+  font-size: 15px;
+  color: #fff4da;
+  background: rgba(46, 30, 8, .6);
+  border-color: rgba(255, 214, 140, .65);
+  box-shadow: 0 0 22px rgba(255, 200, 120, .35);
+  text-decoration: none;
+  z-index: 4;
+}
+.tt-tag.tt-crown:hover { color: #fff; background: rgba(90, 58, 14, .8); text-decoration: none; }
+
+/* 底部操作提示，第一次拖动后淡出 */
+.tt-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(210, 228, 255, .7);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity .8s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.tt-hint.tt-hide { opacity: 0; }
 
 /* 手机端 */
 @media (max-width: 768px) {
   #tech-tree {
     height: 100svh;
   }
+  .tt-tag { font-size: 11px; padding: 2px 8px; }
+  .tt-tag.tt-major { font-size: 12px; }
+  .tt-hint { font-size: 11px; letter-spacing: 0; }
   .tt-hero {
     padding-top: 80px;
   }
